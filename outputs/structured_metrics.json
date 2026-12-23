@@ -1,0 +1,364 @@
+{
+  "simulated_data": true,
+  "note": "Simulated prototype data (fixed seed) - not real municipal records. Metrics computed from it describe the simulated data only.",
+  "data": {
+    "daily_rows": 5848,
+    "daily_columns": 19,
+    "batch_rows": 6000,
+    "batch_columns": 20,
+    "daily_missing_pct": {
+      "commercial_share_pct": 0.96,
+      "rainfall_mm": 2.05,
+      "temperature_c": 1.49,
+      "segregation_rate_pct": 2.79,
+      "contamination_rate_pct": 3.06
+    },
+    "batch_missing_pct": {
+      "source": 1.93,
+      "collection_method": 2.1,
+      "weight_kg": 2.02,
+      "moisture_pct": 3.67,
+      "contamination_pct": 2.72,
+      "bulk_density_kg_m3": 3.1
+    },
+    "areas": [
+      "Airport Road",
+      "Central Market",
+      "East Industrial",
+      "Lakeview",
+      "North Residential",
+      "Old Town",
+      "South Residential",
+      "West University"
+    ],
+    "categories": [
+      "organic",
+      "paper",
+      "plastic",
+      "glass",
+      "metal",
+      "cardboard",
+      "textile",
+      "mixed_reject"
+    ]
+  },
+  "member1_forecast": {
+    "task": "Predict next-day waste_quantity_kg (collection demand) per area from features known at end of the current day.",
+    "split": {
+      "train_target_dates": [
+        "2024-01-29",
+        "2025-04-28"
+      ],
+      "validation_target_dates": [
+        "2025-04-29",
+        "2025-08-12"
+      ],
+      "test_target_dates": [
+        "2025-08-13",
+        "2025-12-31"
+      ],
+      "train_rows": 3648,
+      "validation_rows": 848,
+      "test_rows": 1128
+    },
+    "candidates": {
+      "NaiveLag7Baseline": {
+        "validation": {
+          "mae_kg": 3229.142099056604,
+          "rmse_kg": 4136.021585898849,
+          "r2": 0.7705785333219053,
+          "mape_pct": 8.201477458382614
+        },
+        "test": {
+          "mae_kg": 3359.521808510638,
+          "rmse_kg": 4447.379059534323,
+          "r2": 0.7429230457947056,
+          "mape_pct": 8.992440524677038
+        }
+      },
+      "Ridge": {
+        "validation": {
+          "mae_kg": 2183.583521051125,
+          "rmse_kg": 2841.3755006816964,
+          "r2": 0.891725616021144,
+          "mape_pct": 5.535104627394092
+        },
+        "test": {
+          "mae_kg": 2128.8107669885026,
+          "rmse_kg": 2782.8669550566933,
+          "r2": 0.8993439833324194,
+          "mape_pct": 5.7164320536989655
+        }
+      },
+      "RandomForest": {
+        "validation": {
+          "mae_kg": 2186.1269969433943,
+          "rmse_kg": 2801.7073662329885,
+          "r2": 0.894727726447639,
+          "mape_pct": 5.513496310438801
+        },
+        "test": {
+          "mae_kg": 2082.524996317455,
+          "rmse_kg": 2783.9763051457403,
+          "r2": 0.899263717175799,
+          "mape_pct": 5.59749609922099
+        }
+      },
+      "HistGradientBoosting": {
+        "validation": {
+          "mae_kg": 2189.2487503375214,
+          "rmse_kg": 2806.397666210689,
+          "r2": 0.894374961668946,
+          "mape_pct": 5.507847114089135
+        },
+        "test": {
+          "mae_kg": 2016.0939110366112,
+          "rmse_kg": 2633.711167472409,
+          "r2": 0.9098447249676492,
+          "mape_pct": 5.4046283394676955
+        }
+      }
+    },
+    "selected_by_validation_mae": "Ridge",
+    "app_model": "Ridge",
+    "app_model_refit_on": "train+validation",
+    "app_model_test_metrics": {
+      "mae_kg": 2129.68034711602,
+      "rmse_kg": 2783.370426382034,
+      "r2": 0.8993075590238429,
+      "mape_pct": 5.7212847565869325
+    }
+  },
+  "member2_tabular": {
+    "task": "Classify waste-load category from structured attributes (composition, weight, moisture, source, collection characteristics).",
+    "split_rows": {
+      "train": 3840,
+      "validation": 960,
+      "test": 1200
+    },
+    "split": "stratified 64/16/20 train/validation/test",
+    "candidates_validation": {
+      "LogisticRegression": {
+        "validation_accuracy": 0.8833333333333333,
+        "validation_macro_f1": 0.876395801846414
+      },
+      "RandomForest": {
+        "validation_accuracy": 0.8885416666666667,
+        "validation_macro_f1": 0.8811606097583491
+      },
+      "HistGradientBoosting": {
+        "validation_accuracy": 0.8916666666666667,
+        "validation_macro_f1": 0.8817823525836737
+      }
+    },
+    "selected_by_validation_macro_f1": "HistGradientBoosting",
+    "app_model_refit_on": "train+validation",
+    "test_accuracy": 0.885,
+    "test_macro_f1": 0.8748264205583267,
+    "per_class_test": {
+      "organic": {
+        "precision": 0.9201388888888888,
+        "recall": 0.9430604982206405,
+        "f1-score": 0.9314586994727593,
+        "support": 281
+      },
+      "paper": {
+        "precision": 0.869281045751634,
+        "recall": 0.869281045751634,
+        "f1-score": 0.869281045751634,
+        "support": 153
+      },
+      "plastic": {
+        "precision": 0.9148936170212766,
+        "recall": 0.8958333333333334,
+        "f1-score": 0.9052631578947369,
+        "support": 192
+      },
+      "glass": {
+        "precision": 0.8532110091743119,
+        "recall": 0.8611111111111112,
+        "f1-score": 0.8571428571428571,
+        "support": 108
+      },
+      "metal": {
+        "precision": 0.9072164948453608,
+        "recall": 0.8301886792452831,
+        "f1-score": 0.8669950738916257,
+        "support": 106
+      },
+      "cardboard": {
+        "precision": 0.8916666666666667,
+        "recall": 0.8629032258064516,
+        "f1-score": 0.8770491803278688,
+        "support": 124
+      },
+      "textile": {
+        "precision": 0.7956989247311828,
+        "recall": 0.8809523809523809,
+        "f1-score": 0.8361581920903954,
+        "support": 84
+      },
+      "mixed_reject": {
+        "precision": 0.8552631578947368,
+        "recall": 0.8552631578947368,
+        "f1-score": 0.8552631578947368,
+        "support": 152
+      }
+    }
+  },
+  "member3_clustering": {
+    "task": "Cluster area-month waste-stream profiles (composition, quantity per household, segregation, contamination, commercial share).",
+    "unit": "area-month",
+    "records": 192,
+    "features": [
+      "qty_per_household_kg",
+      "commercial_share_pct",
+      "segregation_rate_pct",
+      "contamination_rate_pct",
+      "rainfall_mm",
+      "organic_share_pct",
+      "paper_share_pct",
+      "plastic_share_pct",
+      "glass_share_pct",
+      "metal_share_pct",
+      "cardboard_share_pct",
+      "textile_share_pct",
+      "other_share_pct"
+    ],
+    "silhouette_by_k": {
+      "2": 0.3820886681814855,
+      "3": 0.36053080994149095,
+      "4": 0.4451274139699783,
+      "5": 0.5095868732335117,
+      "6": 0.5733193316923475
+    },
+    "selected_k": 6,
+    "silhouette": 0.5733193316923475,
+    "pca_explained_variance_ratio": [
+      0.2829323581804713,
+      0.25497691601710176
+    ],
+    "cluster_profiles": [
+      {
+        "cluster": 0,
+        "cluster_name": "Organic-heavy",
+        "area_months": 48,
+        "areas": "Airport Road, South Residential",
+        "qty_per_household_kg": 2.48,
+        "commercial_share_pct": 34.66,
+        "segregation_rate_pct": 64.68,
+        "contamination_rate_pct": 18.81,
+        "rainfall_mm": 4.67,
+        "organic_share_pct": 41.71,
+        "paper_share_pct": 10.82,
+        "plastic_share_pct": 13.88,
+        "glass_share_pct": 5.38,
+        "metal_share_pct": 5.4,
+        "cardboard_share_pct": 6.07,
+        "textile_share_pct": 6.91,
+        "other_share_pct": 9.83,
+        "recommendation": "Targeted segregation: prioritise daily wet-waste collection and composting/biogas capacity."
+      },
+      {
+        "cluster": 1,
+        "cluster_name": "Balanced mixed stream",
+        "area_months": 24,
+        "areas": "West University",
+        "qty_per_household_kg": 1.9,
+        "commercial_share_pct": 28.39,
+        "segregation_rate_pct": 81.74,
+        "contamination_rate_pct": 11.59,
+        "rainfall_mm": 5.48,
+        "organic_share_pct": 26.84,
+        "paper_share_pct": 10.56,
+        "plastic_share_pct": 16.47,
+        "glass_share_pct": 9.78,
+        "metal_share_pct": 4.06,
+        "cardboard_share_pct": 9.14,
+        "textile_share_pct": 7.48,
+        "other_share_pct": 15.68,
+        "recommendation": "Targeted segregation: maintain standard collection and monitor segregation rate."
+      },
+      {
+        "cluster": 2,
+        "cluster_name": "Commercial/dry-recyclable heavy / low segregation / high contamination / high generation",
+        "area_months": 24,
+        "areas": "East Industrial",
+        "qty_per_household_kg": 2.85,
+        "commercial_share_pct": 48.03,
+        "segregation_rate_pct": 52.53,
+        "contamination_rate_pct": 24.14,
+        "rainfall_mm": 5.77,
+        "organic_share_pct": 15.95,
+        "paper_share_pct": 12.98,
+        "plastic_share_pct": 26.43,
+        "glass_share_pct": 5.03,
+        "metal_share_pct": 14.57,
+        "cardboard_share_pct": 9.42,
+        "textile_share_pct": 7.28,
+        "other_share_pct": 8.35,
+        "recommendation": "Targeted segregation: schedule bulk dry-recyclable pickup and commercial segregation audits; run targeted door-to-door segregation awareness and bin labelling; add manual sorting checks and feedback to collection crews; increase collection frequency/vehicle capacity."
+      },
+      {
+        "cluster": 3,
+        "cluster_name": "Balanced mixed stream",
+        "area_months": 48,
+        "areas": "Lakeview, North Residential",
+        "qty_per_household_kg": 2.05,
+        "commercial_share_pct": 16.9,
+        "segregation_rate_pct": 76.74,
+        "contamination_rate_pct": 13.74,
+        "rainfall_mm": 5.1,
+        "organic_share_pct": 35.96,
+        "paper_share_pct": 11.95,
+        "plastic_share_pct": 16.58,
+        "glass_share_pct": 3.54,
+        "metal_share_pct": 5.83,
+        "cardboard_share_pct": 9.57,
+        "textile_share_pct": 3.11,
+        "other_share_pct": 13.46,
+        "recommendation": "Targeted segregation: maintain standard collection and monitor segregation rate."
+      },
+      {
+        "cluster": 4,
+        "cluster_name": "Organic-heavy / commercial/dry-recyclable heavy",
+        "area_months": 24,
+        "areas": "Central Market",
+        "qty_per_household_kg": 2.34,
+        "commercial_share_pct": 58.04,
+        "segregation_rate_pct": 64.42,
+        "contamination_rate_pct": 19.23,
+        "rainfall_mm": 5.14,
+        "organic_share_pct": 44.58,
+        "paper_share_pct": 5.69,
+        "plastic_share_pct": 15.11,
+        "glass_share_pct": 3.47,
+        "metal_share_pct": 2.89,
+        "cardboard_share_pct": 12.35,
+        "textile_share_pct": 2.77,
+        "other_share_pct": 13.13,
+        "recommendation": "Targeted segregation: prioritise daily wet-waste collection and composting/biogas capacity; schedule bulk dry-recyclable pickup and commercial segregation audits."
+      },
+      {
+        "cluster": 5,
+        "cluster_name": "Organic-heavy / low segregation / high contamination",
+        "area_months": 24,
+        "areas": "Old Town",
+        "qty_per_household_kg": 2.35,
+        "commercial_share_pct": 31.55,
+        "segregation_rate_pct": 39.83,
+        "contamination_rate_pct": 29.09,
+        "rainfall_mm": 4.38,
+        "organic_share_pct": 50.33,
+        "paper_share_pct": 6.98,
+        "plastic_share_pct": 12.39,
+        "glass_share_pct": 8.34,
+        "metal_share_pct": 3.69,
+        "cardboard_share_pct": 7.0,
+        "textile_share_pct": 4.7,
+        "other_share_pct": 6.58,
+        "recommendation": "Targeted segregation: prioritise daily wet-waste collection and composting/biogas capacity; run targeted door-to-door segregation awareness and bin labelling; add manual sorting checks and feedback to collection crews."
+      }
+    ]
+  }
+}

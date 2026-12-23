@@ -1,0 +1,70 @@
+{
+  "images": 4752,
+  "exact_duplicate_images": 0,
+  "dhash_pairs_distance_le_3": 24,
+  "embedding_pairs_cosine_ge_0_95": 50,
+  "duplicate_groups_total": 4681,
+  "multi_image_groups": 60,
+  "images_in_multi_image_groups": 131,
+  "largest_group": 6,
+  "original_cross_split_groups": 27,
+  "new_cross_split_groups": 0,
+  "original_split_counts": {
+    "train": 3327,
+    "test": 713,
+    "validation": 712
+  },
+  "new_split_counts": {
+    "train": 3322,
+    "validation": 716,
+    "test": 714
+  },
+  "new_split_by_class": {
+    "Cardboard": {
+      "test": 69,
+      "train": 323,
+      "validation": 69
+    },
+    "Food Organics": {
+      "test": 62,
+      "train": 287,
+      "validation": 62
+    },
+    "Glass": {
+      "test": 63,
+      "train": 294,
+      "validation": 63
+    },
+    "Metal": {
+      "test": 119,
+      "train": 552,
+      "validation": 119
+    },
+    "Miscellaneous Trash": {
+      "test": 74,
+      "train": 346,
+      "validation": 75
+    },
+    "Paper": {
+      "test": 75,
+      "train": 350,
+      "validation": 75
+    },
+    "Plastic": {
+      "test": 138,
+      "train": 644,
+      "validation": 139
+    },
+    "Textile Trash": {
+      "test": 48,
+      "train": 222,
+      "validation": 48
+    },
+    "Vegetation": {
+      "test": 66,
+      "train": 304,
+      "validation": 66
+    }
+  },
+  "method": "Exact SHA-256 audit; near-duplicate groups from dHash<=3 or embedding cosine>=0.95; whole groups assigned to one split with stratified greedy 70/15/15 target."
+}

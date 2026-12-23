@@ -1,0 +1,7 @@
+cluster,images,share_percent,dominant_material,dominant_material_percent,dominant_bin_category,dominant_bin_percent,mean_green_score,suggested_label
+0,160,22.408963585434172,Plastic,30.625000000000004,dry_recyclable,96.875,78.5375,Mostly Plastic / dry_recyclable
+1,114,15.966386554621849,Food Organics,40.35087719298245,wet_organic,51.75438596491229,77.04385964912281,Mostly Food Organics / wet_organic
+2,79,11.064425770308123,Vegetation,62.0253164556962,wet_organic,64.55696202531645,75.41772151898734,Mostly Vegetation / wet_organic
+3,98,13.72549019607843,Plastic,38.775510204081634,dry_recyclable,92.85714285714286,78.31632653061224,Mostly Plastic / dry_recyclable
+4,140,19.607843137254903,Textile Trash,25.0,dry_recyclable,57.14285714285714,72.74285714285715,Mostly Textile Trash / dry_recyclable
+5,123,17.22689075630252,Plastic,22.76422764227642,dry_recyclable,73.17073170731707,66.63414634146342,Mostly Plastic / dry_recyclable

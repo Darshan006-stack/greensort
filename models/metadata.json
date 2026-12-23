@@ -1,0 +1,263 @@
+{
+  "dataset": "RealWaste",
+  "dataset_source": "https://archive.ics.uci.edu/dataset/908/realwaste",
+  "images_total": 4752,
+  "images_train": 3322,
+  "images_validation": 716,
+  "images_test": 714,
+  "classes": [
+    "Cardboard",
+    "Food Organics",
+    "Glass",
+    "Metal",
+    "Miscellaneous Trash",
+    "Paper",
+    "Plastic",
+    "Textile Trash",
+    "Vegetation"
+  ],
+  "classification_accuracy": 0.8515406162464986,
+  "classification_macro_f1": 0.8528500819163882,
+  "green_score_mae": 11.097486449920803,
+  "green_score_r2": 0.5345657658591245,
+  "clustering_silhouette": 0.09129263460636139,
+  "selected_models": {
+    "member1_predictive": "hist_gradient_boosting",
+    "member2_classification": "mlp",
+    "member3_clustering": "kmeans_k_6",
+    "feature_extractor": "MobileNetV3-Small ImageNet pretrained"
+  },
+  "member1_predictive": {
+    "selected_model": "hist_gradient_boosting",
+    "candidate_validation_mae": {
+      "mean_baseline": 18.857451087888766,
+      "ridge": 14.825217247009277,
+      "random_forest": 13.258187772578136,
+      "hist_gradient_boosting": 11.645359927527505
+    },
+    "test_mae": 11.097486449920803,
+    "test_rmse": 16.24275908675162,
+    "test_r2": 0.5345657658591245,
+    "target_note": "Green Score is a project-defined recovery/composting value by material class; RealWaste does not supply this target."
+  },
+  "member2_classification": {
+    "selected_model": "mlp",
+    "candidate_validation_macro_f1": {
+      "logistic_regression_c0.1": 0.8023321014487911,
+      "logistic_regression_c1": 0.7918497416957468,
+      "mlp": 0.8490406845818916,
+      "random_forest": 0.7746639649072026
+    },
+    "test_accuracy": 0.8515406162464986,
+    "test_macro_precision": 0.8530745288325208,
+    "test_macro_recall": 0.85361022307362,
+    "test_macro_f1": 0.8528500819163882,
+    "labels": [
+      "Cardboard",
+      "Food Organics",
+      "Glass",
+      "Metal",
+      "Miscellaneous Trash",
+      "Paper",
+      "Plastic",
+      "Textile Trash",
+      "Vegetation"
+    ],
+    "confusion_matrix": [
+      [
+        56,
+        0,
+        1,
+        1,
+        2,
+        4,
+        3,
+        1,
+        1
+      ],
+      [
+        2,
+        58,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1
+      ],
+      [
+        0,
+        0,
+        53,
+        3,
+        0,
+        1,
+        6,
+        0,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        104,
+        3,
+        1,
+        7,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0,
+        3,
+        57,
+        2,
+        6,
+        5,
+        0
+      ],
+      [
+        6,
+        0,
+        0,
+        1,
+        2,
+        64,
+        0,
+        2,
+        0
+      ],
+      [
+        3,
+        2,
+        9,
+        7,
+        0,
+        1,
+        115,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        41,
+        1
+      ],
+      [
+        0,
+        6,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        60
+      ]
+    ],
+    "classification_report": {
+      "Cardboard": {
+        "precision": 0.7887323943661971,
+        "recall": 0.8115942028985508,
+        "f1-score": 0.8,
+        "support": 69.0
+      },
+      "Food Organics": {
+        "precision": 0.8656716417910447,
+        "recall": 0.9354838709677419,
+        "f1-score": 0.8992248062015504,
+        "support": 62.0
+      },
+      "Glass": {
+        "precision": 0.8412698412698413,
+        "recall": 0.8412698412698413,
+        "f1-score": 0.8412698412698413,
+        "support": 63.0
+      },
+      "Metal": {
+        "precision": 0.8666666666666667,
+        "recall": 0.8739495798319328,
+        "f1-score": 0.8702928870292888,
+        "support": 119.0
+      },
+      "Miscellaneous Trash": {
+        "precision": 0.8507462686567164,
+        "recall": 0.7702702702702703,
+        "f1-score": 0.8085106382978723,
+        "support": 74.0
+      },
+      "Paper": {
+        "precision": 0.8648648648648649,
+        "recall": 0.8533333333333334,
+        "f1-score": 0.8590604026845637,
+        "support": 75.0
+      },
+      "Plastic": {
+        "precision": 0.8273381294964028,
+        "recall": 0.8333333333333334,
+        "f1-score": 0.8303249097472925,
+        "support": 138.0
+      },
+      "Textile Trash": {
+        "precision": 0.82,
+        "recall": 0.8541666666666666,
+        "f1-score": 0.8367346938775511,
+        "support": 48.0
+      },
+      "Vegetation": {
+        "precision": 0.9523809523809523,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.9302325581395349,
+        "support": 66.0
+      },
+      "accuracy": 0.8515406162464986,
+      "macro avg": {
+        "precision": 0.8530745288325208,
+        "recall": 0.85361022307362,
+        "f1-score": 0.8528500819163882,
+        "support": 714.0
+      },
+      "weighted avg": {
+        "precision": 0.8521532266229047,
+        "recall": 0.8515406162464986,
+        "f1-score": 0.8514279561131994,
+        "support": 714.0
+      }
+    }
+  },
+  "member3_clustering": {
+    "selected_k": 6,
+    "candidate_silhouette_scores": {
+      "4": 0.08724804222583771,
+      "6": 0.09129263460636139,
+      "8": 0.08881906419992447,
+      "9": 0.08531276136636734,
+      "10": 0.08536528795957565,
+      "12": 0.07749290019273758
+    },
+    "selected_silhouette_score": 0.09129263460636139,
+    "pca_components_used_for_clustering": 50,
+    "pca_explained_variance_ratio_first_two": [
+      0.07827676087617874,
+      0.07374561578035355
+    ],
+    "suggested_cluster_labels": {
+      "0": "Mostly Plastic / dry_recyclable",
+      "1": "Mostly Food Organics / wet_organic",
+      "2": "Mostly Vegetation / wet_organic",
+      "3": "Mostly Plastic / dry_recyclable",
+      "4": "Mostly Textile Trash / dry_recyclable",
+      "5": "Mostly Plastic / dry_recyclable"
+    },
+    "note": "Material and bin labels were not clustering inputs; they were used only afterwards to interpret clusters."
+  }
+}
